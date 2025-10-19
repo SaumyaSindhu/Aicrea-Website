@@ -1,0 +1,111 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+#nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2rem;
+}
+#nav .logo {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+#nav .logo i {
+  color: #9999cc;
+}
+#nav .nav-menu {
+  display: flex;
+  gap: 1rem;
+}
+#nav .nav-menu p {
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+#nav .anchors {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+#nav .anchors a {
+  text-decoration: none;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+}
+#nav .anchors a.second-a {
+  display: flex;
+  align-items: center;
+  background-color: #2E3243;
+  border-radius: 2rem;
+  padding: 0.5rem 0.8rem;
+  color: #fff;
+}
+#nav .anchors a.second-a i {
+  margin-left: 0.5rem;
+  color: #2E3243;
+  background-color: #9999cc;
+  border-radius: 50%;
+  padding: 0.5rem;
+}
+
+#hero {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem 2.5rem;
+  /* Use flexible columns and allow them to shrink to avoid overflow */
+}
+#hero .left, #hero .right {
+  flex: 1 1 0%; /* grow, shrink, base */
+  min-width: 0; /* allow content to shrink inside flex children */
+}
+#hero .left img {
+  border-radius: 2rem;
+}
+#hero .left h1 {
+  font-size: 4rem;
+}
+#hero .right {
+  background-color: transparent; /* remove full-bleed red */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas: "pic1 pic1" "pic2 pic3";
+  grid-gap: 1rem;
+  /* Constrain the grid so it fits the right area: limit max width and use intrinsic sizing for images */
+  max-width: 100%;
+}
+#hero .right .pic {
+  border-radius: 2rem;
+  overflow: hidden;
+  /* Give each pic an aspect-ratio so the grid doesn't force excessive height */
+  aspect-ratio: 7/4;
+}
+#hero .right .pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+#hero .right .pic.pic1 {
+  grid-area: pic1;
+}
+#hero .right .pic.pic2 {
+  grid-area: pic2;
+}
+#hero .right .pic.pic3 {
+  grid-area: pic3;
+}/*# sourceMappingURL=style.css.map */
